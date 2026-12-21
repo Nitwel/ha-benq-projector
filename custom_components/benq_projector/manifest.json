@@ -1,0 +1,12 @@
+{
+  "domain": "benq_projector",
+  "name": "BenQ Projector",
+  "codeowners": ["@Nitwel"],
+  "config_flow": true,
+  "documentation": "https://github.com/Nitwel/ha-benq-projector",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Nitwel/ha-benq-projector/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

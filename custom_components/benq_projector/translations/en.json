@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BenQ Projector",
+        "description": "Enter the projector's IP address. The projector must be connected by network cable, and for it to be turned on remotely, network standby must be enabled in its menu.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the projector, or it did not answer."
+    },
+    "abort": {
+      "already_configured": "This projector is already configured."
+    }
+  },
+  "entity": {
+    "button": {
+      "blank": { "name": "Blank screen" },
+      "unblank": { "name": "Unblank screen" },
+      "freeze": { "name": "Freeze image" },
+      "unfreeze": { "name": "Unfreeze image" }
+    },
+    "sensor": {
+      "lamp_hours": { "name": "Lamp hours" },
+      "lamp_mode": { "name": "Lamp mode" }
+    }
+  }
+}
