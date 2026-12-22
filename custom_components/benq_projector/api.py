@@ -76,9 +76,9 @@ class BenQProjector:
         self.port = port
         self._lock = asyncio.Lock()
 
-    async def _open(self) -> tuple[_Session, str]:
+    async def _open(self, attempts: int = _ATTEMPTS) -> tuple[_Session, str]:
         last_error: Exception | None = None
-        for attempt in range(_ATTEMPTS):
+        for attempt in range(attempts):
             if attempt:
                 await asyncio.sleep(1)
             try:
@@ -113,9 +113,10 @@ class BenQProjector:
             finally:
                 await session.close()
 
-    async def status(self) -> BenQStatus:
+    async def status(self, attempts: int = 2) -> BenQStatus:
+        """Read the state. Polls use fewer connection attempts than commands."""
         async with self._lock:
-            session, power = await self._open()
+            session, power = await self._open(attempts)
             try:
                 if _value(power) != "ON":
                     return BenQStatus(power=False)
